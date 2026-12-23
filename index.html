@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Limites des lacs d'Ifrane</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Dix lacs de la province d'Ifrane en 3D : relief levé par drone, limites possibles du domaine public hydraulique et montée des eaux.">
+<link rel="stylesheet" href="lib/polices.css">
+<link rel="stylesheet" href="lib/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+</head>
+<body>
+<form id="verrou" hidden>
+  <h1>Limites des lacs d'Ifrane</h1>
+  <label for="mdp">Mot de passe</label>
+  <input id="mdp" type="password" autocomplete="current-password" required>
+  <p id="refus" role="alert"></p>
+  <button id="entrer" type="submit">Ouvrir</button>
+</form>
+<main id="app" data-vue="carte">
+  <section id="scene" aria-label="Vue des lacs">
+    <div id="carte"></div>
+    <canvas id="c3d" tabindex="0" aria-label="Vue 3D du lac, à faire tourner à la souris ou au doigt"></canvas>
+    <div id="chargement" hidden><span></span><i></i></div>
+    <div id="outils3d">
+      <div class="groupe" role="group" aria-label="Point de vue">
+        <button id="vDessus" type="button">Dessus</button>
+        <button id="vOblique" type="button">Oblique</button>
+        <button id="vTour" type="button" aria-pressed="false">Tourner</button>
+      </div>
+      <label for="relief">Relief ×<output id="reliefV">2</output><input id="relief" type="range" min="1" max="6" step="0.5" value="2"></label>
+    </div>
+    <div id="outilsCarte" class="groupe" role="group" aria-label="Fond de carte">
+      <button id="fSat" type="button" aria-pressed="true">Satellite</button>
+      <button id="fPlan" type="button" aria-pressed="false">Plan</button>
+    </div>
+    <div id="nord" aria-hidden="true"><b>N</b></div>
+  </section>
+
+  <aside id="panneau">
+    <div id="pCarte">
+      <h1>Où s'arrête le lac ?</h1>
+      <p class="intro">Dix lacs de la province d'Ifrane ont été levés par drone. Pour chacun, plusieurs limites sont possibles. Choisissez un lac pour les comparer en 3D.</p>
+      <ul id="liste"></ul>
+      <p class="reserve">Document de travail. Les limites sont des propositions, à valider par l'Agence du bassin hydraulique du Sebou. Elles n'ont pas de valeur juridique.</p>
+    </div>
+    <div id="pLac" hidden>
+      <button id="retour" type="button">Tous les lacs</button>
+      <h2 id="lNom"></h2>
+      <p id="lInfo"></p>
+      <p id="lPhrase"></p>
+
+      <div id="eau">
+        <div class="ligne"><span>Niveau d'eau</span><strong id="eCote"></strong></div>
+        <input id="niveau" type="range" step="0.01" aria-label="Niveau d'eau">
+        <div id="reperes" aria-hidden="true"></div>
+        <div class="ligne"><span id="eSurf"></span><button id="monter" type="button">Faire monter l'eau</button></div>
+      </div>
+
+      <h3>Limites possibles</h3>
+      <div id="variantes" role="radiogroup" aria-label="Limites possibles"></div>
+      <div id="detail" aria-live="polite"></div>
+      <p class="reserve" id="lReserve"></p>
+    </div>
+  </aside>
+</main>
+<script src="lib/maplibre-gl.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
